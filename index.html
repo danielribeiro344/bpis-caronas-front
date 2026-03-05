@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BPIS Caronas | Gerenciador Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Fallback Web do App Android + Painel Operacional</p>
+        <h1>BPIS Caronas • Gerenciador do Backend</h1>
+      </div>
+      <nav>
+        <a href="#app-fallback">Ações do App</a>
+        <a href="#admin">Gerenciador</a>
+        <a href="#explorer">Todos os endpoints</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h2>Operação completa da plataforma em interface web</h2>
+          <p>
+            Esta interface cobre fluxos do app (consulta e reserva), gestão operacional (usuários,
+            motoristas, presídios, viagens, reservas) e descoberta dinâmica de todos os endpoints do backend.
+          </p>
+        </div>
+        <div class="status-card">
+          <h3>Status da API</h3>
+          <p id="api-status">Verificando...</p>
+          <small id="api-base"></small>
+        </div>
+      </section>
+
+      <section class="grid cards" aria-label="Indicadores principais">
+        <article><h3 id="kpi-usuarios">0</h3><p>Usuários ativos</p></article>
+        <article><h3 id="kpi-motoristas">0</h3><p>Motoristas aprovados</p></article>
+        <article><h3 id="kpi-viagens">0</h3><p>Viagens ativas</p></article>
+        <article><h3 id="kpi-reservas">0</h3><p>Reservas confirmadas</p></article>
+      </section>
+
+      <section id="app-fallback" class="panel">
+        <h3>Fallback do App Android (ações do passageiro)</h3>
+        <div class="grid two-cols">
+          <article>
+            <h4>Buscar viagens por presídio</h4>
+            <form id="filtro-viagem">
+              <input id="presidioBusca" type="text" placeholder="Ex.: Presídio Central" />
+              <button type="submit">Buscar</button>
+            </form>
+            <div id="lista-viagens" class="list"></div>
+          </article>
+          <article>
+            <h4>Nova reserva</h4>
+            <form id="reserva-form" class="form">
+              <label>Viagem ID <input name="viagemId" required /></label>
+              <label>Passageiro ID <input name="passageiroId" required /></label>
+              <label>Quantidade de vagas <input type="number" name="quantidadeVagas" min="1" max="5" required /></label>
+              <button type="submit">Reservar vaga</button>
+            </form>
+            <p id="reserva-feedback" class="feedback"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="admin" class="panel">
+        <h3>Gerenciador operacional (BFF)</h3>
+        <div class="grid three-cols">
+          <article>
+            <div class="row-between">
+              <h4>Usuários</h4>
+              <button data-load="usuarios">Atualizar</button>
+            </div>
+            <div id="lista-usuarios" class="list compact"></div>
+          </article>
+          <article>
+            <div class="row-between">
+              <h4>Motoristas</h4>
+              <button data-load="motoristas">Atualizar</button>
+            </div>
+            <div id="lista-motoristas" class="list compact"></div>
+          </article>
+          <article>
+            <div class="row-between">
+              <h4>Presídios</h4>
+              <button data-load="presidios">Atualizar</button>
+            </div>
+            <div id="lista-presidios" class="list compact"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="explorer" class="panel">
+        <div class="row-between">
+          <h3>Explorer: consumir todos os endpoints do backend</h3>
+          <button id="sync-openapi">Sincronizar endpoints</button>
+        </div>
+        <p class="hint">Lê OpenAPI em runtime e permite testar qualquer rota com payload JSON.</p>
+        <div class="grid two-cols">
+          <article>
+            <label>Endpoint
+              <select id="endpoint-select"></select>
+            </label>
+            <label>Path Params (JSON)
+              <textarea id="path-params" rows="3" placeholder='{"id":"uuid"}'></textarea>
+            </label>
+            <label>Query Params (JSON)
+              <textarea id="query-params" rows="3" placeholder='{"status":"ATIVA"}'></textarea>
+            </label>
+            <label>Body (JSON)
+              <textarea id="body-json" rows="6" placeholder='{"campo":"valor"}'></textarea>
+            </label>
+            <button id="run-endpoint">Executar endpoint</button>
+          </article>
+          <article>
+            <h4>Resposta</h4>
+            <pre id="endpoint-output">Aguardando execução...</pre>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Deploy-ready na AWS (S3 + CloudFront / CodePipeline).</p>
+    </footer>
+
+    <script src="./env.js"></script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
